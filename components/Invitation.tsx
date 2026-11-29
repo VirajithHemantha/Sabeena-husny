@@ -223,11 +223,15 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
                 </li>
               ))}
             </ul>
-            {dc.reserved && (
-              <div className="reserved">
-                <span className="swatch" style={{ background: dc.reserved.hex }} />
-                <span><strong>{dc.reserved.name}</strong>{dc.reserved.note}</span>
-              </div>
+            {dc.couple.length > 0 && (
+              <ul className="couple-wear">
+                {dc.couple.map((c) => (
+                  <li key={c.role}>
+                    <span className="swatch" style={{ background: `linear-gradient(135deg, ${c.colors.join(", ")})` }} />
+                    <span><strong>{c.role}</strong>{c.outfit}</span>
+                  </li>
+                ))}
+              </ul>
             )}
           </section>
         )}

@@ -50,13 +50,17 @@ export const wedding = {
   // Dress code card. Leave colors empty to hide the card.
   dressCode: {
     title: "Galaxy Sky",
-    note: "Come dressed in the colours of the night sky: purple, violet and black. Navy blue is reserved for the bride and groom.",
+    note: "Come dressed in the colours of the night sky: purple, violet and black.",
     colors: [
       { name: "Purple", hex: "#5B2A86" },
       { name: "Violet", hex: "#8F5BD6" },
       { name: "Black", hex: "#0B0A14" },
     ] as { name: string; hex: string }[],
-    reserved: { name: "Navy", hex: "#14205A", note: "Bride & groom only" },
+    // What the couple will wear, shown under the guest colours. Leave empty to hide.
+    couple: [
+      { role: "The Bride", outfit: "Champagne gold with a touch of purple", colors: ["#F3E3BA", "#D9BC7E 58%", "#9A6AD8"] },
+      { role: "The Groom", outfit: "Black with purple", colors: ["#0B0A14", "#16112A 45%", "#8F5BD6"] },
+    ],
   },
 
   maxGuests: 6,
