@@ -1,60 +1,62 @@
 // All invitation content lives here: edit this file to customise the site.
 
 export const wedding = {
-  partner1: "Roshen",
-  partner2: "Dilshi",
-  monogram: ["R", "D"] as const,
+  partner1: "Husny",
+  partner2: "Sabeena",
+  monogram: ["H", "S"] as const,
 
   // Public address of the site, used for guest links and link previews.
   // Leave empty to use whatever domain the admin page is opened on.
   baseUrl: "",
 
-  eventName: "Homecoming",
-  dateShort: "29 . 08 . 27",
-  dateLong: "29 August 2027",
-  weekday: "Sunday",
-  dateParts: ["29", "Aug", "2027"] as const, // big date in the hero
-  timeLabel: "6:30 PM", // shown on the venue card as "from 6:30 PM"; empty hides it
+  eventName: "Wedding",
+  // Shown at the top of the invitation card. Leave empty to hide it.
+  blessing: "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+  dateShort: "24 . 04 . 27",
+  dateLong: "24 April 2027",
+  weekday: "Saturday",
+  dateParts: ["24", "April", "2027"] as const, // big date in the hero
+  timeLabel: "6:00 PM", // shown on the venue card as "from 6:00 PM"; empty hides it
+  timeRange: "6:00 PM – 11:00 PM",
   // Countdown target and calendar entry
-  start: "2027-08-29T18:30:00+05:30",
-  end: "2027-08-29T23:30:00+05:30",
+  start: "2027-04-24T18:00:00+05:30",
+  end: "2027-04-24T23:00:00+05:30",
 
   // Bride and groom with their parents, shown on the invitation card in this order
   families: [
-    { name: "Roshen", role: "The Groom", relation: "Son of", parents: ["Mr. Ananda Samarathunga", "Mrs. Renuka Gamage"] },
-    { name: "Dilshi", role: "The Bride", relation: "Daughter of", parents: ["Mr. Nishantha Perera", "Mrs. Chandani Dasanayake"] },
+    { name: "Husny Ahmedh", role: "The Groom", relation: "Son of", parents: ["Mr. & Mrs. Habeeb Mohamed"] },
+    { name: "Sabeena Jurangpathy", role: "The Bride", relation: "Daughter of", parents: ["Mr. & Mrs. Nazeer Jurangpathy"] },
   ],
 
   venue: {
-    name: "Hilton Colombo",
-    area: "Colombo",
-    address: "2 Sir Chittampalam A Gardiner Mawatha, Colombo 00200, Sri Lanka",
-    mapQuery: "Hilton Colombo, 2 Sir Chittampalam A Gardiner Mawatha, Colombo 00200, Sri Lanka",
+    name: "The Pharo Hotel",
+    area: "Negombo",
+    address: "137 Kandy - Colombo Rd, Nittambuwa 11880, Sri Lanka",
+    mapQuery: "137 Kandy - Colombo Rd, Nittambuwa 11880, Sri Lanka",
+    mapsUrl: "https://maps.app.goo.gl/gJcL6dqbdfqFoK1n6",
   },
 
   // Programme, shown as a timeline. Leave time empty until it is confirmed.
   events: [
-    { title: "Welcome & Arrival", time: "6:30 PM", icon: "pin", note: "Drinks and a warm welcome" },
-    { title: "Grand Entrance", time: "", icon: "rings", note: "The bride and groom arrive" },
-    { title: "Bollywood Night", time: "", icon: "music", note: "Music, dance and celebration" },
-    { title: "Dinner", time: "", icon: "utensils", note: "A royal feast" },
+    { title: "Welcome & Arrival", time: "6:00 PM", icon: "rings", note: "The celebration begins" },
+    { title: "Dinner", time: "7:30 PM", icon: "utensils", note: "A feast beneath the stars" },
+    { title: "Farewell", time: "11:00 PM", icon: "sparkle", note: "Until we meet again" },
   ],
 
   // Shown at the foot of the page. Add the couple's numbers here, e.g.
-  // { label: "Roshen · 07X XXX XXXX", href: "tel:+947XXXXXXXX", whatsapp: false }
+  // { label: "Husny · 07X XXX XXXX", href: "tel:+947XXXXXXXX", whatsapp: false }
   contacts: [] as { label: string; href: string; whatsapp: boolean }[],
 
   // Dress code card. Leave colors empty to hide the card.
   dressCode: {
-    title: "Bollywood Glam",
-    note: "Dress in rich Indian colours: sarees, lehengas, sherwanis and kurtas are all welcome.",
+    title: "Galaxy Sky",
+    note: "Come dressed in the colours of the night sky: purple, violet and black. Navy blue is reserved for the bride and groom.",
     colors: [
-      { name: "Peacock", hex: "#0F5A5C" },
-      { name: "Emerald", hex: "#14472F" },
-      { name: "Burgundy", hex: "#6E1426" },
-      { name: "Maroon", hex: "#4A0E17" },
-      { name: "Gold", hex: "#C9A04E" },
+      { name: "Purple", hex: "#5B2A86" },
+      { name: "Violet", hex: "#8F5BD6" },
+      { name: "Black", hex: "#0B0A14" },
     ] as { name: string; hex: string }[],
+    reserved: { name: "Navy", hex: "#14205A", note: "Bride & groom only" },
   },
 
   maxGuests: 6,
@@ -70,9 +72,9 @@ export const wedding = {
 export const coupleNames = `${wedding.partner1} & ${wedding.partner2}`;
 
 // Link-preview image for WhatsApp, Facebook, etc.
-export const ogImage = { url: "/assets/og-roshen-dilshi.jpg", width: 1200, height: 1200, alt: `${coupleNames} · ${wedding.eventName}` };
+export const ogImage = { url: "/assets/og-husny-sabeena.jpg", width: 1200, height: 1200, alt: `${coupleNames} · ${wedding.eventName}` };
 
-export const mapsLink =
+export const mapsLink = wedding.venue.mapsUrl ||
   "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(wedding.venue.mapQuery);
 
 export const mapsEmbed =

@@ -1,64 +1,80 @@
 import { useId } from "react";
 
-// Hand-drawn Indian ornaments used across the invitation.
+// Gold-and-pearl ornaments for the galaxy / under-the-sea invitation.
 
-/** Marigold toran: swags of orange and yellow flowers with hanging drops and mango leaves. */
-export function Toran({ className = "" }: { className?: string }) {
+/** A glowing pearl. */
+export function Pearl({ size = 14 }: { size?: number }) {
   const id = useId().replace(/:/g, "");
-  const swag = "M0 8 Q36 40 72 8";
   return (
-    <svg className={`toran ${className}`} width="100%" height="78" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 20 20" aria-hidden="true" className="pearl">
       <defs>
-        <pattern id={`t${id}`} width="72" height="78" patternUnits="userSpaceOnUse">
-          <path d="M0 2h72" stroke="#C9A04E" strokeWidth="2" />
-          {/* mango leaves at each tie point (half on either edge, they join when the pattern repeats) */}
-          <path d="M0 4C-8 14-6 26 0 34C6 26 8 14 0 4Z" fill="#1F5A33" />
-          <path d="M72 4C64 14 66 26 72 34C78 26 80 14 72 4Z" fill="#1F5A33" />
-          <path d="M0 6V32M72 6V32" stroke="#4E8A4F" strokeWidth="0.8" />
-          {/* flower swag */}
-          <path d={swag} fill="none" stroke="#D9661A" strokeWidth="9" strokeLinecap="round" strokeDasharray="0 8" />
-          <path d={swag} fill="none" stroke="#F5B731" strokeWidth="6" strokeLinecap="round" strokeDasharray="0 8" strokeDashoffset="4" />
-          {/* hanging drop */}
-          <path d="M36 25V52" stroke="#C9A04E" strokeWidth="1" />
-          <circle cx="36" cy="34" r="4.5" fill="#F5B731" />
-          <circle cx="36" cy="43" r="4.5" fill="#D9661A" />
-          <circle cx="36" cy="52" r="3.2" fill="#9E1B2E" />
-          <path d="M33.5 55h5l-1 13h-3z" fill="#C9A04E" />
-        </pattern>
+        <radialGradient id={`p${id}`} cx="35%" cy="30%" r="75%">
+          <stop offset="0" stopColor="#FFFFFF" />
+          <stop offset="0.45" stopColor="#F4ECFF" />
+          <stop offset="0.8" stopColor="#CBB8E8" />
+          <stop offset="1" stopColor="#9C86C9" />
+        </radialGradient>
       </defs>
-      <rect width="100%" height="78" fill={`url(#t${id})`} />
+      <circle cx="10" cy="10" r="8.6" fill={`url(#p${id})`} stroke="#E9C979" strokeWidth="1.2" />
     </svg>
   );
 }
 
-/** Lotus flower, used in dividers and panel crests. */
-export function Lotus({ size = 26 }: { size?: number }) {
+/** Gold scrollwork with a pearl in the middle, like the band above the names. */
+export function Flourish({ className = "" }: { className?: string }) {
+  const id = useId().replace(/:/g, "");
+  const side = "M118 15C108 15 104 6 96 7C89 8 89 17 95 17C99 17 99 12 96 12M96 7C86 3 76 15 64 15H8";
   return (
-    <svg width={size} height={size * 0.8} viewBox="0 0 40 32" aria-hidden="true" className="lotus">
-      <path d="M20 2C26 9 26 20 20 30C14 20 14 9 20 2Z" fill="currentColor" />
-      <path d="M20 30C12 28 5 21 3 12C11 13 17 20 20 30Z" fill="currentColor" opacity="0.85" />
-      <path d="M20 30C28 28 35 21 37 12C29 13 23 20 20 30Z" fill="currentColor" opacity="0.85" />
-      <path d="M20 30C14 31 6 30 0 25C7 23 15 26 20 30ZM20 30C26 31 34 30 40 25C33 23 25 26 20 30Z" fill="currentColor" opacity="0.6" />
+    <svg className={`flourish ${className}`} viewBox="0 0 280 30" aria-hidden="true">
+      <defs>
+        <linearGradient id={`g${id}`} x1="0" x2="1">
+          <stop offset="0" stopColor="#E9C979" stopOpacity="0" />
+          <stop offset="0.35" stopColor="#E9C979" />
+          <stop offset="1" stopColor="#FFF1C1" />
+        </linearGradient>
+        <radialGradient id={`p${id}`} cx="35%" cy="30%" r="75%">
+          <stop offset="0" stopColor="#FFFFFF" />
+          <stop offset="0.5" stopColor="#F1E8FF" />
+          <stop offset="1" stopColor="#A893D3" />
+        </radialGradient>
+      </defs>
+      <g fill="none" stroke={`url(#g${id})`} strokeWidth="1.3" strokeLinecap="round">
+        <path d={side} />
+        <path d={side} transform="matrix(-1 0 0 1 280 0)" />
+      </g>
+      <path d="M140 4l3 5-3 2-3-2z" fill="#E9C979" />
+      <circle cx="140" cy="17" r="6.5" fill={`url(#p${id})`} stroke="#E9C979" strokeWidth="1.1" />
     </svg>
   );
 }
 
-/** Gold line divider with a lotus in the middle. */
+/** Two interlocking hearts. */
+export function TwinHearts({ size = 40 }: { size?: number }) {
+  const heart = "M12 21C5 15.5 2 12 2 8.2 2 5.3 4.3 3 7.1 3 9 3 10.9 4.1 12 5.8 13.1 4.1 15 3 16.9 3 19.7 3 22 5.3 22 8.2 22 12 19 15.5 12 21Z";
+  return (
+    <svg className="twin-hearts" width={size} height={size * 0.62} viewBox="0 0 40 25" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <path d={heart} transform="translate(1 0)" />
+      <path d={heart} transform="translate(15 0)" />
+    </svg>
+  );
+}
+
+/** Gold line divider with twin hearts in the middle. */
 export function Divider() {
   return (
     <div className="divider" aria-hidden="true">
-      <span /><i /><Lotus size={30} /><i /><span />
+      <span /><Pearl size={8} /><TwinHearts size={36} /><Pearl size={8} /><span />
     </div>
   );
 }
 
-/** Gold lotus medallion that sits on top of each panel. */
+/** Pearl medallion that sits on top of each panel. */
 export function Crest() {
-  return <span className="crest" aria-hidden="true"><Lotus size={24} /></span>;
+  return <span className="crest" aria-hidden="true"><Pearl size={26} /></span>;
 }
 
-/** Photo inside a Mughal (onion) arch with a double gold outline. */
-const ARCH = "M0 133V50C0 32 14 24 30 18C40 14 47 8 50 0C53 8 60 14 70 18C86 24 100 32 100 50V133Z";
+/** Photo inside a palace dome arch with a double gold outline. */
+const ARCH = "M0 133V48C0 20 22 4 44 2L50 0L56 2C78 4 100 20 100 48V133Z";
 
 export function ArchPhoto({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
   return (

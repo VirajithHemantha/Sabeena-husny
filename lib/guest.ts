@@ -38,7 +38,7 @@ export function guestFromParam(param: string): string {
 export function invitationMessage(name: string, link: string, couple: string): string {
   return [
     `Dear ${name} ❤️`,
-    "With great joy, we warmly invite you to celebrate our homecoming. It would mean the world to us to share this special day with you.",
+    "With great joy, we warmly invite you to celebrate our wedding. It would mean the world to us to share this special day with you.",
     "Your presence will make our celebration complete.",
     "Please view the invitation and all the details here 🌐:",
     link,

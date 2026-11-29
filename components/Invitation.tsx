@@ -5,19 +5,13 @@ import Icon, { type IconName } from "./Icon";
 import Countdown from "./Countdown";
 import CalendarButton from "./CalendarButton";
 import RsvpForm from "./RsvpForm";
-import Feathers from "./Feathers";
-import { ArchPhoto, Crest, Divider, Toran } from "./Ornaments";
+import Stardust from "./Stardust";
+import { ArchPhoto, Crest, Divider, Flourish, Pearl, TwinHearts } from "./Ornaments";
 import { coupleNames, mapsEmbed, mapsLink, wedding } from "@/lib/wedding";
 
 type Phase = "closed" | "opening" | "gone" | "removed";
 
-const [month, year] = [wedding.dateLong.split(" ")[1], wedding.dateParts[2]];
-
-const gallery = [
-  { src: "/pre/couple-1.jpg", alt: `${coupleNames} in wedding clothes in front of the Taj Mahal`, caption: "Two hearts" },
-  { src: "/pre/couple-3.jpg", alt: `${coupleNames} looking at each other at sunset`, caption: "One story" },
-  { src: "/pre/couple-2.jpg", alt: `${coupleNames} embracing under hanging lamps`, caption: "Forever" },
-];
+const d = (s: string) => ({ ["--d" as string]: s });
 
 export default function Invitation({ guest = "" }: { guest?: string }) {
   const [phase, setPhase] = useState<Phase>("closed");
@@ -42,8 +36,8 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
     if (phase !== "closed") return;
     playMusic(); // the tap is the user gesture browsers require before audio can play
     setPhase("opening");
-    setTimeout(() => setPhase("gone"), 1100);
-    setTimeout(() => setPhase("removed"), 2100);
+    setTimeout(() => setPhase("gone"), 1200);
+    setTimeout(() => setPhase("removed"), 2200);
   }
 
   // Lock scrolling behind the welcome screen; #open skips it (handy while editing)
@@ -72,40 +66,53 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
   }, [introDone]);
 
   const welcomeClass = [phase !== "closed" && "opening", introDone && "gone"].filter(Boolean).join(" ");
+  const dc = wedding.dressCode;
 
   return (
     <>
-      <Feathers />
+      <Stardust />
 
-      {/* ============ WELCOME SCREEN ============ */}
+      {/* ============ WELCOME SCREEN: underwater palace video ============ */}
       {phase !== "removed" && (
         <div id="welcome" className={welcomeClass} role="dialog" aria-label="Open your invitation">
-          <video className="welcome-video" src="/assets/intro-video.mp4" poster="/assets/intro-video-poster.jpg"
+          <video className="welcome-video" src="/assets/ocean-intro.mp4" poster="/assets/ocean-intro-poster.jpg"
             autoPlay muted loop playsInline preload="auto" disablePictureInPicture aria-hidden="true" />
           <div className="welcome-frame" aria-hidden="true"><i /><i /><i /><i /></div>
 
           <div className="welcome-top">
-            <p className="welcome-kicker w-in" style={{ ["--d" as string]: "0.3s" }}>
-              <span aria-hidden="true" />A {wedding.eventName} Invitation<span aria-hidden="true" />
+            <Flourish className="w-flourish w-in" />
+            <p className="welcome-names">
+              <span className="w-in" style={d("0.4s")}>{wedding.partner1}</span>
+              <span className="welcome-amp w-in" style={d("0.9s")}>
+                <i aria-hidden="true" /><b>&amp;</b><i aria-hidden="true" />
+              </span>
+              <span className="w-in" style={d("1.3s")}>{wedding.partner2}</span>
             </p>
-            <p className="welcome-names w-in" style={{ ["--d" as string]: "0.7s" }}>
-              {wedding.partner1}<span className="welcome-amp">&amp;</span>{wedding.partner2}
-            </p>
-            <p className="welcome-date w-in" style={{ ["--d" as string]: "1.4s" }}>{wedding.dateParts.join(" · ")}</p>
+            <span className="welcome-hearts w-in" style={d("1.7s")}><TwinHearts size={46} /></span>
           </div>
 
           <div className="welcome-bottom">
             {guest && (
-              <p className="welcome-guest w-in" style={{ ["--d" as string]: "1.8s" }}>
+              <p className="welcome-guest w-in" style={d("1.9s")}>
                 <span>Especially for</span>{guest}
               </p>
             )}
-            <button type="button" className="seal w-in" style={{ ["--d" as string]: "2.1s" }} onClick={openInvite}
-              aria-label={`Open the invitation from ${coupleNames}`}>
-              <span className="seal-halo" aria-hidden="true" />
-              <Icon name="rings" size={30} stroke={1.3} />
-            </button>
-            <p className="welcome-tap w-in" style={{ ["--d" as string]: "2.3s" }} aria-hidden="true">Tap to open</p>
+            {!guest && <Flourish className="w-flourish w-in" />}
+            <p className="welcome-accept w-in" style={d("2.1s")}>accept our invitation</p>
+            <Flourish className="w-flourish w-in" />
+            <div className="open-row w-in" style={d("2.4s")}>
+              <svg className="open-scroll" viewBox="0 0 60 40" aria-hidden="true">
+                <path d="M58 20H34C26 20 22 10 14 10C7 10 6 19 12 19C16 19 16 14 13 14M34 20C26 20 22 30 14 30C7 30 6 21 12 21" />
+              </svg>
+              <button type="button" className="open-pearl" onClick={openInvite}
+                aria-label={`Open the invitation from ${coupleNames}`}>
+                <span className="open-halo" aria-hidden="true" />
+                Open
+              </button>
+              <svg className="open-scroll flip" viewBox="0 0 60 40" aria-hidden="true">
+                <path d="M58 20H34C26 20 22 10 14 10C7 10 6 19 12 19C16 19 16 14 13 14M34 20C26 20 22 30 14 30C7 30 6 21 12 21" />
+              </svg>
+            </div>
           </div>
         </div>
       )}
@@ -113,26 +120,34 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
       <main id="main">
         {/* ============ HERO ============ */}
         <header id="hero" className="hero">
-          <Toran className="hero-toran" />
-          <p className="kicker">The Homecoming Of</p>
-          <ArchPhoto src="/pre/couple-2.jpg" alt={`${coupleNames}, illustrated in traditional Indian wedding clothes`} className="hero-arch" />
+          {/* Animated sky: drifting nebula, swaying light rays, floating glowing jellyfish and sparkles */}
+          <div className="hero-sky" aria-hidden="true">
+            <div className="hero-nebula" />
+            <div className="hero-rays" />
+            {[0, 1, 2, 3, 4].map((i) => <span key={`j${i}`} className={`jelly j${i}`}><i /></span>)}
+            {Array.from({ length: 14 }, (_, i) => <b key={`s${i}`} className="spark" style={{ ["--i" as string]: i, left: `${(i * 37) % 100}%`, top: `${(i * 53 + 7) % 90}%` }} />)}
+            <div className="hero-fade" />
+          </div>
+          <Flourish className="hero-flourish" />
+          <p className="kicker">Together with their families</p>
+          <ArchPhoto src="/assets/henna-hands.webp" alt="The bride's hennaed hand holding the groom's hand" className="hero-arch" />
           <h1 className="hero-names">
             <span>{wedding.partner1}</span>
             <span className="hero-and" aria-hidden="true">&amp;</span>
             <span className="sr">and</span>
             <span>{wedding.partner2}</span>
           </h1>
-          <p className="hero-line">are home as husband and wife, and the party is going full Bollywood!</p>
+          <p className="hero-line">invite you to celebrate their wedding beneath a sky full of stars</p>
           <Divider />
 
-          <div className="date-strip" aria-label={`${wedding.weekday}, ${wedding.dateLong} at ${wedding.timeLabel}`}>
-            <span className="ds-month">{month}</span>
+          <div className="date-strip" aria-label={`${wedding.weekday}, ${wedding.dateLong}, ${wedding.timeRange}`}>
+            <span className="ds-month">{wedding.dateParts[1]}</span>
             <div className="ds-row">
               <span className="ds-side">{wedding.weekday}</span>
               <strong className="ds-day">{wedding.dateParts[0]}</strong>
               <span className="ds-side">{wedding.timeLabel}</span>
             </div>
-            <span className="ds-year">{year}</span>
+            <span className="ds-year">{wedding.dateParts[2]}</span>
           </div>
           <p className="hero-where"><Icon name="pin" size={15} stroke={1.6} /> {wedding.venue.name}, {wedding.venue.area}</p>
 
@@ -143,11 +158,12 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
 
         {/* ============ INVITATION CARD ============ */}
         <section id="card" className="invite-card rise" aria-label="Invitation">
+          {wedding.blessing && <p className="ic-blessing" lang="ar" dir="rtl">{wedding.blessing}</p>}
           <p className="ic-text">
-            {guest ? <>We joyfully invite</> : <>We joyfully invite you</>}
+            {guest ? <>With the blessings of the Almighty, we joyfully invite</> : <>With the blessings of the Almighty, we joyfully invite you</>}
           </p>
           {guest && <p className="ic-guest">{guest}</p>}
-          <p className="ic-text">to the homecoming celebration of</p>
+          <p className="ic-text">to the wedding celebration of</p>
           {wedding.families.map((f, i) => (
             <div key={f.name} className="ic-family">
               {i > 0 && <span className="ic-amp" aria-hidden="true">&amp;</span>}
@@ -160,44 +176,24 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
             </div>
           ))}
           <Divider />
-          <p className="ic-when">{wedding.weekday} · {wedding.dateLong} · {wedding.timeLabel}</p>
-          <p className="ic-where">{wedding.venue.name}<br />{wedding.venue.address}</p>
+          <p className="ic-when">{wedding.weekday} · {wedding.dateLong}<br />{wedding.timeRange}</p>
+          <p className="ic-where"><strong>{wedding.venue.name}, {wedding.venue.area}</strong><br />{wedding.venue.address}</p>
         </section>
 
-        {/* ============ CINEMA MARQUEE + COUNTDOWN ============ */}
-        <section id="countdown" className="marquee rise" aria-labelledby="h-count">
-          <div className="marquee-inner">
-            <h2 id="h-count" className="mq-title">
-              {wedding.partner1} <span>&amp;</span> {wedding.partner2}
-            </h2>
-            <p className="mq-tag">A love story in full colour</p>
-            <p className="mq-cast"><span>Starring</span>{wedding.partner1} as the Groom · {wedding.partner2} as the Bride</p>
-            <p className="mq-premiere">Grand premiere in</p>
-            <Countdown to={wedding.start} />
-            <p className="mq-date">{wedding.dateShort.replace(/ /g, "")} · {wedding.timeLabel} · {wedding.venue.name}</p>
-          </div>
-        </section>
-
-        {/* ============ GALLERY: FILM STRIP ============ */}
-        <section id="story" className="story rise" aria-labelledby="h-story">
-          <p className="kicker">Picture perfect</p>
-          <h2 id="h-story" className="section-title gold-text">Our Story</h2>
-          <div className="film" tabIndex={0} aria-label="Photos of the couple, scroll sideways for more">
-            {gallery.map((g) => (
-              <figure key={g.src} className="film-frame">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={g.src} alt={g.alt} loading="lazy" />
-                <figcaption>{g.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
+        {/* ============ COUNTDOWN ============ */}
+        <section id="countdown" className="panel bg-blue rise" aria-labelledby="h-count">
+          <Crest />
+          <p className="kicker">Counting the stars</p>
+          <h2 id="h-count" className="section-title silver-text">Until Forever Begins</h2>
+          <Countdown to={wedding.start} />
+          <p className="panel-sub">{wedding.dateShort.replace(/ /g, "")} · {wedding.timeLabel}</p>
         </section>
 
         {/* ============ PROGRAMME ============ */}
-        <section id="events" className="panel panel-green rise" aria-labelledby="h-prog">
+        <section id="events" className="panel bg-aurora rise" aria-labelledby="h-prog">
           <Crest />
           <p className="kicker">{wedding.weekday}, {wedding.dateLong}</p>
-          <h2 id="h-prog" className="section-title gold-text">The Evening</h2>
+          <h2 id="h-prog" className="section-title silver-text">The Evening</h2>
           <ol className="timeline">
             {wedding.events.map((ev) => (
               <li key={ev.title}>
@@ -213,30 +209,37 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
         </section>
 
         {/* ============ DRESS CODE ============ */}
-        {wedding.dressCode.colors.length > 0 && (
-          <section id="dress" className="panel panel-maroon rise" aria-labelledby="h-dress">
+        {dc.colors.length > 0 && (
+          <section id="dress" className="panel bg-glow rise" aria-labelledby="h-dress">
             <Crest />
             <p className="kicker">Theme &amp; dress code</p>
-            <h2 id="h-dress" className="section-title gold-text">{wedding.dressCode.title}</h2>
-            {wedding.dressCode.note && <p className="panel-text">{wedding.dressCode.note}</p>}
+            <h2 id="h-dress" className="section-title silver-text">{dc.title}</h2>
+            {dc.note && <p className="panel-text">{dc.note}</p>}
             <ul className="swatches">
-              {wedding.dressCode.colors.map((c) => (
+              {dc.colors.map((c) => (
                 <li key={c.name}>
                   <span className="swatch" style={{ background: c.hex }} />
                   <span>{c.name}</span>
                 </li>
               ))}
             </ul>
+            {dc.reserved && (
+              <div className="reserved">
+                <span className="swatch" style={{ background: dc.reserved.hex }} />
+                <span><strong>{dc.reserved.name}</strong>{dc.reserved.note}</span>
+              </div>
+            )}
           </section>
         )}
 
         {/* ============ VENUE ============ */}
-        <section id="venue" className="panel panel-green rise" aria-labelledby="h-venue">
+        <section id="venue" className="panel bg-night rise" aria-labelledby="h-venue">
           <Crest />
           <p className="kicker">The venue</p>
-          <h2 id="h-venue" className="section-title gold-text">{wedding.venue.name}</h2>
+          <h2 id="h-venue" className="section-title silver-text">{wedding.venue.name}</h2>
+          <p className="panel-sub">{wedding.venue.area}</p>
           <p className="panel-text">{wedding.venue.address}</p>
-          <p className="panel-sub">{wedding.weekday}, {wedding.dateLong}{wedding.timeLabel && ` · from ${wedding.timeLabel}`}</p>
+          <p className="panel-sub">{wedding.weekday}, {wedding.dateLong} · {wedding.timeRange}</p>
           <div className="map">
             <iframe src={mapsEmbed} title={`Map of ${wedding.venue.name}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
           </div>
@@ -249,10 +252,10 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
         </section>
 
         {/* ============ RSVP ============ */}
-        <section id="rsvp" className="panel panel-maroon rise" aria-labelledby="h-rsvp">
+        <section id="rsvp" className="panel bg-blue rise" aria-labelledby="h-rsvp">
           <Crest />
-          <p className="kicker">Admit one · RSVP</p>
-          <h2 id="h-rsvp" className="section-title gold-text">Book Your Seat</h2>
+          <p className="kicker">Kindly reply</p>
+          <h2 id="h-rsvp" className="section-title silver-text">RSVP</h2>
           <p className="panel-text">
             {wedding.rsvpBy ? `Please let us know by ${wedding.rsvpBy} if you can join us.` : "Please let us know if you can join us."}
           </p>
@@ -261,9 +264,9 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
 
         {/* ============ THANK YOU ============ */}
         <section id="footer" className="farewell rise" aria-labelledby="h-thanks">
-          <ArchPhoto src="/pre/couple-3.jpg" alt={`${coupleNames} at sunset`} className="farewell-arch" />
+          <ArchPhoto src="/assets/ocean-intro-poster.jpg" alt={`${coupleNames} in an underwater palace`} className="farewell-arch" />
           <h2 id="h-thanks" className="farewell-script">Thank you</h2>
-          <p className="farewell-text">Come dressed in your brightest colours and bring your best dance moves. We can&apos;t wait to celebrate with you!</p>
+          <p className="farewell-text">Your presence and prayers are the most precious gift. We can&apos;t wait to celebrate with you under the stars.</p>
           <Divider />
           <p className="farewell-names">With love, {coupleNames}</p>
           {wedding.contacts.length > 0 && (
@@ -275,6 +278,7 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
               ))}
             </div>
           )}
+          <span className="farewell-pearls" aria-hidden="true"><Pearl size={10} /><Pearl size={14} /><Pearl size={10} /></span>
         </section>
 
         <footer className="credit">
@@ -286,8 +290,8 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
         </footer>
       </main>
 
-      {/* Background music: "Dekha Tenu" (slowed + reverb) */}
-      <audio ref={audio} src="/assets/dekha-tenu.mp3" loop preload="auto" />
+      {/* Background music: "Baraka Allahu Lakuma" (Maher Zain, female cover) */}
+      <audio ref={audio} src="/assets/baraka-allahu-lakuma.mp3" loop preload="auto" />
       {phase !== "closed" && (
         <button type="button" className="music-btn" onClick={toggleMusic}
           aria-label={playing ? "Pause music" : "Play music"} aria-pressed={playing}>

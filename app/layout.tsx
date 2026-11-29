@@ -1,14 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Alex_Brush, Cinzel, EB_Garamond, Great_Vibes, Marcellus } from "next/font/google";
+import { Amiri, Cinzel, EB_Garamond, Great_Vibes, Marcellus, Cormorant_Garamond } from "next/font/google";
 import { coupleNames, ogImage, wedding } from "@/lib/wedding";
 import "./globals.css";
 
 // Intro screen fonts
 const body = EB_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-body" });
 const head = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-head" });
-const script = Alex_Brush({ subsets: ["latin"], weight: "400", variable: "--font-script" });
+// Arabic blessing on the invitation card
+const arabic = Amiri({ subsets: ["arabic"], weight: "400", variable: "--font-arabic" });
 // Invitation fonts: royal capitals and a flowing script
 const royal = Cinzel({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-royal" });
+// Names on the invitation card
+const names = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["italic"], variable: "--font-names" });
 const vibes = Great_Vibes({ subsets: ["latin"], weight: "400", variable: "--font-vibes" });
 
 export const metadata: Metadata = {
@@ -25,12 +28,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#4A0E17",
+  themeColor: "#0B0A24",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${body.variable} ${head.variable} ${script.variable} ${royal.variable} ${vibes.variable}`}>
+    <html lang="en" className={`${body.variable} ${head.variable} ${arabic.variable} ${royal.variable} ${vibes.variable} ${names.variable}`}>
       <body>{children}</body>
     </html>
   );
