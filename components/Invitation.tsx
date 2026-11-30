@@ -158,12 +158,14 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
 
         {/* ============ INVITATION CARD ============ */}
         <section id="card" className="invite-card rise" aria-label="Invitation">
-          {wedding.blessing && <p className="ic-blessing" lang="ar" dir="rtl">{wedding.blessing}</p>}
-          <p className="ic-text">
-            {guest ? <>With the blessings of the Almighty, we joyfully invite</> : <>With the blessings of the Almighty, we joyfully invite you</>}
-          </p>
           {guest && <p className="ic-guest">{guest}</p>}
-          <p className="ic-text">to the wedding celebration of</p>
+          {wedding.blessing && <p className="ic-blessing" lang="ar" dir="rtl">{wedding.blessing}</p>}
+          <p className="ic-text">In the Name of Allah, the Most Beneficent, the Most Merciful</p>
+          <p className="ic-text">
+            May the Almighty grant this couple all the success in their marriage and bestow upon them good health,
+            wealth, Imaan and guidance to follow the straight path as shown
+          </p>
+          <p className="ic-text">- Aameen -</p>
           {wedding.families.map((f, i) => (
             <div key={f.name} className="ic-family">
               {i > 0 && <span className="ic-amp" aria-hidden="true">&amp;</span>}
@@ -283,6 +285,12 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
             </div>
           )}
           <span className="farewell-pearls" aria-hidden="true"><Pearl size={10} /><Pearl size={14} /><Pearl size={10} /></span>
+          <img
+            src="/assets/barakallah-dua.jpeg"
+            alt="Barakallah — dua for marriage: Barakallahu lakuma wa baraka 'alaykuma wa jama'a bainakuma fi khayr. May Allah bless you both and shower His blessings upon you and may He unite you both in goodness."
+            className="farewell-dua"
+            loading="lazy"
+          />
         </section>
 
         <footer className="credit">

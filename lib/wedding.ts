@@ -11,7 +11,7 @@ export const wedding = {
 
   eventName: "Wedding",
   // Shown at the top of the invitation card. Leave empty to hide it.
-  blessing: "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+  blessing: "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
   dateShort: "24 . 04 . 27",
   dateLong: "24 April 2027",
   weekday: "Saturday",
@@ -38,9 +38,11 @@ export const wedding = {
 
   // Programme, shown as a timeline. Leave time empty until it is confirmed.
   events: [
-    { title: "Welcome & Arrival", time: "6:00 PM", icon: "rings", note: "The celebration begins" },
-    { title: "Dinner", time: "7:30 PM", icon: "utensils", note: "A feast beneath the stars" },
-    { title: "Farewell", time: "11:00 PM", icon: "sparkle", note: "Until we meet again" },
+    { title: "Function Begins", time: "6:00 PM", icon: "sparkle", note: "The celebration begins" },
+    { title: "Groom's Entrance", time: "6:30 PM", icon: "heart", note: "Followed by the bride's entrance 10–15 minutes later" },
+    { title: "Cake Cutting", time: "7:00 PM", icon: "rings", note: "A sweet moment together" },
+    { title: "Dinner", time: "8:00 PM", icon: "utensils", note: "A feast beneath the stars" },
+    { title: "Function Ends", time: "11:00 PM", icon: "home", note: "Until we meet again" },
   ],
 
   // Shown at the foot of the page. Add the couple's numbers here, e.g.

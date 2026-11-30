@@ -483,6 +483,7 @@ button { font: inherit; cursor: pointer; }
 .farewell-text { font-style: italic; font-size: 1.12rem; max-width: 30ch; line-height: 1.5; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
 .farewell-names { font-family: var(--f-royal); letter-spacing: 0.08em; font-size: 1.05rem; color: var(--gold-soft); }
 .farewell-pearls { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.6rem; }
+.farewell-dua { display: block; width: min(100%, 420px); height: auto; margin-top: 1.6rem; border-radius: 18px; border: 1px solid rgba(227,192,119,0.55); box-shadow: 0 12px 36px rgba(0,0,0,0.5); }
 .contacts { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem; width: min(100%, 280px); }
 .contacts a {
   display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.7rem 1rem; border-radius: 999px;
