@@ -1,11 +1,11 @@
-// RSVP receiver for the Roshen & Dilshi homecoming site.
+// RSVP receiver for the Husny & Sabeena wedding site.
 // Paste this into Extensions > Apps Script of the RSVP spreadsheet, then deploy as a web app
 // (see google-apps-script/README.md).
 
-const SPREADSHEET_ID = "1rvWUK_YigUaYWHW3VcvV6hj_JPaB9k-5r6T6Ot9JrMA";
+const SPREADSHEET_ID = "1VP8BkBXrWZB3diVUy_FtaTh6kfX1Hgai2-XZ6_OMwEw";
 const SHEET_NAME = "RSVP";
 const HEADERS = ["Timestamp", "Name", "Mobile", "Attending", "Guests", "Invited As"];
-const HEADER_BG = "#33401E";
+const HEADER_BG = "#3B1A6B";
 
 // Creates the RSVP tab with styled headers. Safe to run more than once.
 function setup() {

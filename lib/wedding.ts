@@ -7,7 +7,7 @@ export const wedding = {
 
   // Public address of the site, used for guest links and link previews.
   // Leave empty to use whatever domain the admin page is opened on.
-  baseUrl: "",
+  baseUrl: "https://sabeena-husny-invitation.vercel.app",
 
   eventName: "Wedding",
   // Shown at the top of the invitation card. Leave empty to hide it.
@@ -30,7 +30,7 @@ export const wedding = {
 
   venue: {
     name: "The Pharo Hotel",
-    area: "Negombo",
+    area: "Nittambuwa",
     address: "137 Kandy - Colombo Rd, Nittambuwa 11880, Sri Lanka",
     mapQuery: "137 Kandy - Colombo Rd, Nittambuwa 11880, Sri Lanka",
     mapsUrl: "https://maps.app.goo.gl/gJcL6dqbdfqFoK1n6",
@@ -72,13 +72,13 @@ export const wedding = {
 
   // Google Apps Script web app that saves RSVPs to this couple's sheet (google-apps-script/Code.gs).
   // The RSVP_SCRIPT_URL environment variable overrides this.
-  rsvpScriptUrl: "",
+  rsvpScriptUrl: "https://script.google.com/macros/s/AKfycbxBnvOrRTgCZzmuWf51s6z7hOMyDqNuiLtuyENnU3vKQ9-JS8lnb2twysX78SUpLj4mMg/exec",
 };
 
 export const coupleNames = `${wedding.partner1} & ${wedding.partner2}`;
 
 // Link-preview image for WhatsApp, Facebook, etc.
-export const ogImage = { url: "/assets/og-husny-sabeena.jpg", width: 1200, height: 1200, alt: `${coupleNames} · ${wedding.eventName}` };
+export const ogImage = { url: "/assets/og-husny-sabeena-names.jpg", width: 1200, height: 1200, alt: `${coupleNames} · ${wedding.eventName}` };
 
 export const mapsLink = wedding.venue.mapsUrl ||
   "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(wedding.venue.mapQuery);
